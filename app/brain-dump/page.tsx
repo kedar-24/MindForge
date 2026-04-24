@@ -25,7 +25,7 @@ export default function BrainDumpPage() {
   }, [isLoaded, thoughts]);
 
   // BrainDumpBox now passes fully-formed Thought objects with AI classification
-  function handleAddThoughts(newThoughts: Thought[], therapistData?: any) {
+  function handleAddThoughts(newThoughts: Thought[], therapistData?: string | { insight: string; distortion?: string }) {
     setThoughts((current) => [...newThoughts, ...current]);
     if (therapistData) {
       if (typeof therapistData === "string") {

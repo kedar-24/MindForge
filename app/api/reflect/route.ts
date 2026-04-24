@@ -40,10 +40,6 @@ How they responded: ${responseTypeDescriptions[body.responseType]}
 Write ONE short, non-judgmental reflection question (max 20 words) to help them understand themselves better. Output only the question, nothing else. [/INST]`;
 }
 
-interface HuggingFaceTextGenResponse {
-  generated_text: string;
-}
-
 function extractGeneratedQuestion(rawText: string): string {
   // Strip the instruction prompt prefix and any whitespace
   const instructionEndMarker = "[/INST]";

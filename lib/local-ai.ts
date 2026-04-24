@@ -19,8 +19,7 @@ export async function getLocalEngine(): Promise<MLCEngine | null> {
   if (enginePromise) return enginePromise;
 
   try {
-    // Check if WebGPU is available in this browser
-    if (!(navigator as any).gpu) {
+    if (typeof navigator === "undefined" || !("gpu" in navigator)) {
       console.warn("WebGPU not supported. Falling back to cloud APIs.");
       return null;
     }
